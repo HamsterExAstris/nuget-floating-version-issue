@@ -1,0 +1,1 @@
+# nuget-floating-version-issue
