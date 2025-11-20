@@ -1,0 +1,11 @@
+﻿<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <!--<RestoreUseLegacyDependencyResolver>true</RestoreUseLegacyDependencyResolver>-->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Azure.Identity" Version="1.12.1" />
+    <PackageVersion Include="Internal.Package" Version="2025.3.211.5" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+﻿<Project>
+  <PropertyGroup>
+    <!-- Treat all warnings as errors, forcing them to be fixed right away, except ObsoleteAttributes. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet -->
+    <!--
+      The .NET Core SDK, prior to 3.0, populates a fallback folder with certain well-known packages: C:\Program Files\dotnet\sdk\NuGetFallbackFolder
+      https://docs.microsoft.com/en-us/dotnet/core/install/remove-runtime-sdk-versions?pivots=os-windows#remove-the-nuget-fallback-folder
+      
+      We don't want this fallback folder to be considered; even if we use lock files to drive consistency across machines, it can still lead to
+      unexpected versions being selected for inclusion in said lock file. *Only* use our explicitly-configured sources.
+    -->
+    <DisableImplicitNuGetFallbackFolder>true</DisableImplicitNuGetFallbackFolder>
+    <!-- Use NPM-style lock files to insure repeatable package restores, and enforce them in Release mode. -->
+    <RestoreLockedMode Condition="'$(Configuration)' != 'Debug'">true</RestoreLockedMode>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>
